@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+
+  <!-- Ajusta o site para celulares -->
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>Lucas Coutinho Navarrias — Portfólio</title>
+
+  <!-- Fonte minimalista -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap (estrutura pronta) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Ícones (Bootstrap Icons) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+  <!-- CSS personalizado -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- =========================================================
+       NAVBAR — Menu fixo no topo
+    ============================================================ -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#home">Lucas Navarrias</a>
+
+      <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="nav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#sobre">Sobre</a></li>
+          <li class="nav-item"><a class="nav-link" href="#habilidades">Habilidades</a></li>
+          <li class="nav-item"><a class="nav-link" href="#projetos">Projetos</a></li>
+          <li class="nav-item"><a class="nav-link" href="#timeline">Minha Jornada</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contato">Contato</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+ <!-- =========================================================
+      Cursor colorido do HTML (vi no ttk)
+    ============================================================ -->
+<!-- Cursor colorido suave -->
+<style>
+  body { cursor: none; }
+  #cursor-dot {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    z-index: 9999;
+    background: #3ac0ff;
+    box-shadow: 0 0 10px #3ac0ff, 0 0 20px #3ac0ff;
+  }
+  #cursor-trail {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    z-index: 9998;
+    background: rgba(58,192,255,0.25);
+    filter: blur(8px);
+  }
+</style>
+
+<div id="cursor-dot"></div>
+<div id="cursor-trail"></div>
+
+<script>
+  const dot = document.getElementById("cursor-dot");
+  const trail = document.getElementById("cursor-trail");
+
+  let trailX = 0, trailY = 0;
+
+  window.addEventListener("mousemove", (e) => {
+    // ponto principal segue imediatamente
+    dot.style.left = e.clientX + "px";
+    dot.style.top = e.clientY + "px";
+
+    // rastro segue suavemente
+    trailX += (e.clientX - trailX) * 0.12;
+    trailY += (e.clientY - trailY) * 0.12;
+    trail.style.left = trailX + "px";
+    trail.style.top = trailY + "px";
+  });
+</script>
+
+
+  <!-- =========================================================
+       HERO — Seção inicial com foto + título
+    ============================================================ -->
+  <header id="home" class="hero d-flex align-items-center">
+    <div class="container">
+      <div class="row align-items-center gy-4">
+        
+        <!-- FOTO -->
+        <div class="col-lg-5 text-center">
+          <img src="assets/photo.jpg" alt="Foto de Lucas" class="avatar shadow-sm" />
+        </div>
+
+        <!-- TEXTO DE APRESENTAÇÃO -->
+        <div class="col-lg-7">
+          <h1 class="display-5 fw-bold">Lucas Coutinho Navarrias</h1>
+          <p class="lead">
+            Estudante de GTI • Foco em Produto, Tecnologia e criação de soluções inteligentes.
+          </p>
+          <a href="#projetos" class="btn btn-primary btn-lg me-2"><i class="bi bi-code"></i> Projetos</a>
+          <a href="#contato" class="btn btn-outline-light btn-lg"><i class="bi bi-envelope"></i> Contato</a>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       SOBRE MIM
+    ============================================================ -->
+  <section id="sobre" class="py-5">
+  <div class="container">
+    <div 
+      class="p-4 p-md-5 shadow-lg rounded-4"
+      style="
+        background: #ffffffcc;
+        backdrop-filter: blur(8px);
+        transition: .3s;
+      "
+      onmouseover="this.style.transform='scale(1.02)'"
+      onmouseout="this.style.transform='scale(1)'"
+    >
+      <h2 class="fw-bold mb-3 text-primary">Sobre mim</h2>
+
+      <p class="mb-4" style="font-size: 1.1rem;">
+        Meu nome é <strong>Lucas</strong>, nasci em 2007 e estudo 
+        <strong>Gestão da Tecnologia da Informação</strong>.
+        Tenho grande interesse em Produto, TI, Análise de Dados, Excel 
+        e soluções inteligentes para empresas.
+      </p>
+
+      <div class="row">
+        <div class="col-md-6 mb-3">
+          <div class="p-3 rounded-3" style="background: #f8f9fa;">
+            <h5 class="fw-bold mb-2">Interesses</h5>
+            <ul class="mb-0">
+              <li>Produto</li>
+              <li>Excel</li>
+              <li>Sistemas</li>
+              <li>TI</li>
+              <li>Análise de dados</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="col-md-6 mb-3">
+          <div class="p-3 rounded-3" style="background: #f8f9fa;">
+            <h5 class="fw-bold mb-2">Idiomas</h5>
+            <ul class="mb-0">
+              <li>Português — Nativo</li>
+              <li>Inglês — Intermediário/Avançado</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+  <!-- =========================================================
+       HABILIDADES
+    ============================================================ -->
+  <section id="habilidades" class="py-5 bg-light">
+    <div class="container">
+      <h2 class="fw-bold text-center mb-4">Habilidades</h2>
+
+      <div class="row g-3">
+        
+        <!-- Front-end -->
+        <div class="col-md-4">
+          <div class="card p-3 shadow-sm text-center">
+            <i class="bi bi-code-slash display-5 text-primary mb-2"></i>
+            <h5>Front-end</h5>
+            <p>HTML • CSS • JS • Bootstrap</p>
+          </div>
+        </div>
+
+        <!-- Banco de Dados -->
+        <div class="col-md-4">
+          <div class="card p-3 shadow-sm text-center">
+            <i class="bi bi-database display-5 text-primary mb-2"></i>
+            <h5>Banco de Dados</h5>
+            <p>SQL • MongoDB</p>
+          </div>
+        </div>
+
+        <!-- Produto -->
+        <div class="col-md-4">
+          <div class="card p-3 shadow-sm text-center">
+            <i class="bi bi-bar-chart-line display-5 text-primary mb-2"></i>
+            <h5>Produto & Dados</h5>
+            <p>UX • Roadmaps • Dashboards</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+     INTERESSES PESSOAIS
+     (Seção nova)
+========================================================= -->
+<section id="interesses" class="py-5">
+    <div class="container">
+      <h2 class="fw-bold text-center mb-4">Interesses Pessoais</h2>
+  
+      <div class="row g-4 justify-content-center">
+  
+        <!-- Produto -->
+        <div class="col-md-3">
+          <div class="card text-center p-4 shadow-sm interest-card">
+            <i class="bi bi-diagram-3 display-5 text-primary mb-2"></i>
+            <h5>Produto</h5>
+            <p class="text-muted mb-0">Gestão, visão estratégica e criação de soluções inteligentes.</p>
+          </div>
+        </div>
+  
+        <!-- Banco de Dados -->
+        <div class="col-md-3">
+          <div class="card text-center p-4 shadow-sm interest-card">
+            <i class="bi bi-server display-5 text-primary mb-2"></i>
+            <h5>Banco de Dados</h5>
+            <p class="text-muted mb-0">SQL, MongoDB e modelagem eficiente.</p>
+          </div>
+        </div>
+  
+        <!-- Análise de Dados -->
+        <div class="col-md-3">
+          <div class="card text-center p-4 shadow-sm interest-card">
+            <i class="bi bi-graph-up-arrow display-5 text-primary mb-2"></i>
+            <h5>Análise de Dados</h5>
+            <p class="text-muted mb-0">Dashboards, métricas e tomada de decisão baseada em dados.</p>
+          </div>
+        </div>
+  
+        <!-- Segurança do Trabalho -->
+        <div class="col-md-3">
+          <div class="card text-center p-4 shadow-sm interest-card">
+            <i class="bi bi-shield-lock display-5 text-primary mb-2"></i>
+            <h5>SST</h5>
+            <p class="text-muted mb-0">Documentos, treinamentos e sistemas simplificados.</p>
+          </div>
+        </div>
+  
+        <!-- Narrativas & Criação de Mundos -->
+<div class="col-md-3">
+  <div class="card text-center p-4 shadow-sm interest-card">
+    <i class="bi bi-stars display-5 text-primary mb-2"></i>
+    <h5>Criação de Mundos</h5>
+    <p class="text-muted mb-3">
+      Escrita criativa fantasiosa e Pesquisa cientifica:
+    </p>
+
+    <!-- Botão abrir PDF -->
+    <a href="assets/TI NA PREVENCAO DE FRAUDES.pdf" target="_blank" class="btn btn-outline-primary btn-sm">
+      <i class="bi bi-file-earmark-text me-1"></i> Confira meu primeiro artigo
+    </a>
+  </div>
+</div>
+
+  
+        <!-- Instagram -->
+<div class="col-md-3">
+    <div class="card text-center p-4 shadow-sm interest-card">
+      <i class="bi bi-instagram display-5 text-primary mb-2"></i>
+      <h5>@lucascnavarrias</h5>
+      <p class="text-muted mb-0">
+        <a href="https://instagram.com/lucascnavarrias" target="_blank">Instagram</a>
+      </p>
+    </div>
+  </div>
+  
+  <!-- Twitter / X -->
+  <div class="col-md-3">
+    <div class="card text-center p-4 shadow-sm interest-card">
+      <i class="bi bi-twitter-x display-5 text-primary mb-2"></i>
+      <h5>@Lucasnavarrias</h5>
+      <p class="text-muted mb-0">
+        <a href="https://x.com/Lucasnavarrias?t=RvGZnXVtNR_Tz3CnIxiU2A&s=09" target="_blank">
+          Twitter / X
+        </a>
+      </p>
+    </div>
+  </div>
+  
+  <!-- LinkedIn -->
+  <div class="col-md-3">
+    <div class="card text-center p-4 shadow-sm interest-card">
+      <i class="bi bi-linkedin display-5 text-primary mb-2"></i>
+      <h5>LinkedIn</h5>
+      <p class="text-muted mb-0">
+        <a href="https://www.linkedin.com/in/lucas-navarrias-8089b627b?utm_source=share_via&utm_content=profile&utm_medium=member_android" 
+           target="_blank">
+          Meu LinkedIn
+        </a>
+      </p>
+    </div>
+  </div>
+  
+  
+ <!-- =========================================================
+     PROJETOS — Todos os seus projetos com ícones em código
+========================================================= -->
+<section id="projetos" class="py-5">
+    <div class="container">
+      <h2 class="fw-bold text-center mb-4">Projetos</h2>
+  
+      <div class="row g-4">
+  
+        <!-- Planilha Financeira -->
+        <div class="col-md-4">
+          <div class="card p-4 text-center shadow-sm project-card">
+            <i class="bi bi-cash-coin display-4 text-primary mb-2"></i>
+            <h5 class="mt-3">Planilha de Controle Financeiro</h5>
+            <p class="text-muted">
+              Planilha inteligente com cálculos automáticos, dashboards e gestão financeira.
+            </p>
+            <a href="https://docs.google.com/spreadsheets/d/1ULgPcVxdAqjNOYwticVzJGM2LIfzqm0y/edit?usp=drivesdk" 
+               target="_blank" class="btn btn-outline-primary btn-sm">
+              Ver Planilha
+            </a>
+          </div>
+        </div>
+  
+        <!-- Sistema de Chamadas -->
+        <div class="col-md-4">
+          <div class="card p-4 text-center shadow-sm project-card">
+            <i class="bi bi-bell display-4 text-primary mb-2"></i>
+            <h5 class="mt-3">Sistema de Chamadas</h5>
+            <p class="text-muted">
+              Sistema simples para clínicas exibirem senhas e chamadas de pacientes.
+            </p>
+            <a href="painel de chamdas.html" target="_blank" class="btn btn-outline-primary btn-sm">
+              Abrir Sistema
+            </a>
+          </div>
+        </div>
+  
+        <!-- Sistema SST -->
+        <div class="col-md-4">
+          <div class="card p-4 text-center shadow-sm project-card">
+            <i class="bi bi-shield-check display-4 text-primary mb-2"></i>
+            <h5 class="mt-3">Sistema SST</h5>
+            <p class="text-muted">
+              Sistema para gerenciar documentos, exames e treinamentos de Segurança do Trabalho.
+            </p>
+            <a href="#" class="btn btn-outline-primary btn-sm">Ver Sistema</a>
+          </div>
+        </div>
+  
+        <!-- Gerador de Recibos Automáticos -->
+        <div class="col-md-4">
+          <div class="card p-4 text-center shadow-sm project-card">
+            <i class="bi bi-receipt-cutoff display-4 text-primary mb-2"></i>
+            <h5 class="mt-3">Gerador de Recibos Automáticos</h5>
+            <p class="text-muted">
+              Gera recibos instantâneos com dados preenchidos automaticamente.
+            </p>
+            <a href="geradorderecibos.html" class="btn btn-outline-primary btn-sm">Ver Projeto</a>
+          </div>
+        </div>
+  
+        <!-- Convite de Festa entre Amigos -->
+        <div class="col-md-4">
+          <div class="card p-4 text-center shadow-sm project-card">
+            <i class="bi bi-balloon-heart display-4 text-primary mb-2"></i>
+            <h5 class="mt-3">Convite Festa Entre Amigos</h5>
+            <p class="text-muted">
+              Site para cadastras e zoar os convidados da festa.
+            </p>
+            <a href="festamary.html" class="btn btn-outline-primary btn-sm">Ver Convites</a>
+          </div>
+        </div>
+  
+        <!-- Controle de Estoque -->
+        <div class="col-md-4">
+          <div class="card p-4 text-center shadow-sm project-card">
+            <i class="bi bi-box-seam display-4 text-primary mb-2"></i>
+            <h5 class="mt-3">Controle de Estoque</h5>
+            <p class="text-muted">
+              Sistema para controle de entrada e saída de produtos, níveis e alertas.
+            </p>
+            <a href="estoqueclimedik.html" class="btn btn-outline-primary btn-sm">Ver Sistema</a>
+          </div>
+        </div>
+  
+      </div>
+    </div>
+  </section>
+  <!-- Card da irmã que precisa lavar a louça -->
+<div class="col-md-4">
+    <a href="louca.html" class="text-decoration-none">
+      <div class="card wash-btn shadow-sm border-0 text-center p-4 h-100">
+        <i class="bi bi-emoji-angry display-5 mb-3"></i>
+        <h5 class="fw-bold text-dark">Lavar a Louça</h5>
+        <p class="text-muted">Sistema avançado de cobrança familiar para irmãos.</p>
+      </div>
+    </a>
+  </div>
+  <div class="col-md-4">
+    <div class="card heart-card shadow-sm border-0 text-center p-4 h-100">
+        <div class="heart-icon mb-3">
+            <i class="bi bi-heart-fill"></i>
+        </div>
+        <h5 class="fw-bold">Projeto com Coração</h5>
+        <p class="text-muted mb-2">
+            Um card elegante com ícone de coração — pena que ele ficou torto.
+        </p>
+        <a href="coração.html" class="stretched-link">Ver mais</a>
+    </div>
+  </div>
+  
+  
+ <!-- ===== LINHA DO TEMPO INTERATIVA ===== -->
+<section id="timeline" class="py-5">
+    <div class="container">
+      <h2 class="fw-bold text-center mb-4">Minha Jornada</h2>
+  
+      <div class="timeline-wrapper">
+        <div class="timeline" id="timelineScroll">
+  
+          <!-- 2007 - Nascimento -->
+          <div class="timeline-item">
+            <div class="timeline-icon">
+              <i class="bi bi-baby"></i>
+            </div>
+            <h5>2007 — Nascimento</h5>
+            <p>Nasci em Barra Bonita, SP (26/03/2007).</p>
+          </div>
+  
+          <!-- 2022 - Conclusão Ensino Médio -->
+          <div class="timeline-item">
+            <div class="timeline-icon">
+              <i class="bi bi-mortarboard"></i>
+            </div>
+            <h5>2022 — Ensino Médio</h5>
+            <p>Concluí o Ensino Médio e comecei a buscar minha área na tecnologia.</p>
+          </div>
+  
+          <!-- 2025 - Faculdade & Trabalho -->
+          <div class="timeline-item">
+            <div class="timeline-icon">
+              <i class="bi bi-person-workspace"></i>
+            </div>
+            <h5>2025 — Faculdade & Trabalho</h5>
+            <p>Entrei na Fatec (GTI) e comecei a trabalhar, iniciando minha carreira.</p>
+          </div>
+  
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  
+  
+  <!-- =========================================================
+       CONTATO — Formulário + Email
+    ============================================================ -->
+  <section id="contato" class="py-5">
+    <div class="container">
+      <h2 class="fw-bold mb-4 text-center">Contato</h2>
+
+      <div class="row justify-content-center">
+        <div class="col-md-8">
+          <form class="card p-4 shadow-sm bg-white">
+
+            <div class="mb-3">
+              <label class="form-label">Nome</label>
+              <input class="form-control" placeholder="Seu nome" />
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">E-mail</label>
+              <input class="form-control" type="email" placeholder="seu@email">
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Mensagem</label>
+              <textarea class="form-control" rows="4"></textarea>
+            </div>
+
+            <button class="btn btn-primary w-100">Enviar</button>
+
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- footer  --> 
+   <footer style="
+  width: 100%;
+  padding: 15px 0;
+  text-align: center;
+  font-size: 14px;
+  color: #666;
+  background: #f5f5f5;
+  border-top: 1px solid #ddd;
+  margin-top: 40px;
+">
+  Feito por <strong>Lucas Navarrias</strong> — GTI Segundo Semestre
+</footer>
+
+
+  <!-- Bootstrap -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- JS personalizado -->
+  <script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aniversário da Mariany 🎉</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #000;
+      color: white;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+      transition: all 0.5s ease;
+    }
+
+    header {
+      background: linear-gradient(90deg, red, green, blue);
+      padding: 20px;
+      font-size: 2rem;
+      font-weight: bold;
+      letter-spacing: 2px;
+      text-shadow: 2px 2px 4px black;
+    }
+
+    nav {
+      background-color: #111;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      padding: 10px 0;
+      flex-wrap: wrap;
+    }
+
+    nav button {
+      background-color: white;
+      border: none;
+      color: black;
+      font-weight: bold;
+      padding: 10px 15px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    nav button:hover {
+      background-color: #444;
+      color: white;
+    }
+
+    section {
+      padding: 30px;
+      display: none;
+    }
+
+    section.active {
+      display: block;
+    }
+
+    h2 {
+      color: #00ffcc;
+      text-shadow: 0 0 8px #00ffcc;
+    }
+
+    .contador {
+      font-size: 1.5rem;
+      margin-top: 20px;
+    }
+
+    #confirmarPresenca {
+      background-color: #00ff00;
+      color: black;
+      padding: 15px 25px;
+      border: none;
+      border-radius: 10px;
+      font-size: 1.2rem;
+      cursor: pointer;
+      margin-top: 20px;
+      transition: all 0.3s ease;
+    }
+
+    #confirmarPresenca:hover {
+      background-color: #00cc00;
+      transform: scale(1.05);
+    }
+
+    /* Modo bêbado */
+    .bebado {
+      filter: blur(3px) contrast(150%) saturate(200%);
+      animation: visaoBebada 0.2s infinite alternate;
+    }
+
+    @keyframes visaoBebada {
+      0% { transform: skew(0deg); }
+      25% { transform: skew(3deg, -3deg); }
+      50% { transform: skew(-3deg, 3deg); }
+      75% { transform: skew(2deg, -2deg); }
+      100% { transform: skew(-2deg, 2deg); }
+    }
+
+    /* Cadastro */
+    form {
+      max-width: 400px;
+      margin: 0 auto;
+      background-color: rgba(255, 255, 255, 0.1);
+      padding: 20px;
+      border-radius: 10px;
+    }
+
+    form input {
+      display: block;
+      width: 90%;
+      margin: 10px auto;
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+      outline: none;
+      font-size: 1rem;
+    }
+
+    form button {
+      background-color: #00ccff;
+      color: black;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    form button:hover {
+      background-color: #0099cc;
+    }
+
+    /* Lista 18 */
+    .lista-18 {
+      list-style: none;
+      padding: 0;
+      margin-top: 30px;
+      text-align: left;
+      max-width: 700px;
+      margin-inline: auto;
+    }
+
+    .lista-18 li {
+      background-color: rgba(255, 255, 255, 0.05);
+      margin: 10px 0;
+      padding: 10px 15px;
+      border-radius: 6px;
+      transition: 0.3s;
+    }
+
+    .lista-18 li:hover {
+      background: linear-gradient(90deg, red, green, blue);
+      transform: translateX(10px);
+    }
+
+    /* Álbum */
+    #galeria {
+      margin-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    #galeria div {
+      position: relative;
+    }
+
+    #galeria img {
+      border: 2px solid #00ffcc;
+      border-radius: 5px;
+    }
+
+    #galeria a {
+      position: absolute;
+      top: 2px;
+      right: 2px;
+      color: #fff;
+      font-size: 1.2rem;
+      text-decoration: none;
+    }
+
+    footer {
+      background-color: #111;
+      padding: 20px;
+      font-size: 0.9rem;
+      color: gray;
+    }
+  </style>
+</head>
+<body>
+  <header>🎂 Aniversário de 18 anos da Mariany 🎂</header>
+
+  <nav>
+    <button onclick="mostrarAba('home')">Início</button>
+    <button onclick="mostrarAba('cadastro')">Cadastro</button>
+    <button onclick="mostrarAba('maioridade')">O que posso fazer com 18?</button>
+    <button onclick="mostrarAba('album')">📸 Álbum</button>
+    <button onclick="modoBebado()">🍻 Modo Bêbado</button>
+  </nav>
+
+  <!-- Início -->
+  <section id="home" class="active">
+    <h2>Contagem regressiva!</h2>
+    <div class="contador" id="contadorAniversario"></div>
+    <div class="contador" id="contadorFesta"></div>
+
+    <button id="confirmarPresenca" onclick="confirmarPresenca()">Confirmar presença 🎶</button>
+    <audio id="musicaPresenca" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
+    <audio id="somBebado" src="https://www.soundjay.com/button/beep-07.wav"></audio>
+  </section>
+
+  <!-- Cadastro -->
+  <section id="cadastro">
+    <h2>Faça seu cadastro 📝</h2>
+    <form onsubmit="event.preventDefault(); alert('Cadastro enviado com sucesso 🎉');">
+      <input type="text" placeholder="Seu nome" required>
+      <input type="email" placeholder="Seu e-mail" required>
+      <input type="tel" placeholder="Seu telefone">
+      <button type="submit">Enviar</button>
+    </form>
+  </section>
+
+  <!-- Lista de coisas legais com 18 -->
+  <section id="maioridade">
+    <h2>🎉 Coisas que você pode fazer legalmente com 18 anos 🎉</h2>
+    <ul class="lista-18">
+      <li>Assinar boletos 🧾</li>
+      <li>Entrar em festas 🍾</li>
+      <li>Comprar bebidas 🍺</li>
+      <li>Dirigir 🚗</li>
+      <li>Fazer tatuagem 💉</li>
+      <li>Votar 🗳️</li>
+      <li>Abrir conta 💸</li>
+      <li>Viajar sozinho ✈️</li>
+      <li>Trabalhar 💼</li>
+      <li>Comprar cigarro 🚬</li>
+      <li>Casar 💍</li>
+      <li>Júri popular ⚖️</li>
+      <li>Alugar casa 🏠</li>
+      <li>MEI 🚀</li>
+      <li>Comprar carro 🚘</li>
+      <li>Faculdade 📚</li>
+      <li>Tinder ❤️‍🔥</li>
+      <li>Mudar de nome ✍️</li>
+      <li>Ser adulto responsável 🧠</li>
+    </ul>
+  </section>
+
+  <!-- Álbum -->
+  <section id="album">
+    <h2>📸 Álbum da Festa</h2>
+    <video id="camera" autoplay width="320" height="240" style="border:2px solid #00ffcc; border-radius:8px;"></video>
+    <button onclick="tirarFoto()" style="margin-top:10px; padding:10px 20px; font-size:1rem; border-radius:8px; cursor:pointer; background:#00ccff; border:none;">📸 Tirar Foto</button>
+    <canvas id="foto" width="320" height="240" style="display:none;"></canvas>
+    <div id="galeria"></div>
+  </section>
+
+  <footer>© 2025 Festa da Mariany — Cuidado com o modo bêbado 👀</footer>
+
+  <script>
+    // Troca de abas
+    function mostrarAba(id) {
+      document.querySelectorAll("section").forEach(sec => sec.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+    }
+
+    // Contadores
+    const aniversario = new Date("2025-11-12");
+    const festa = new Date("2025-11-20");
+    function atualizarContador() {
+      const agora = new Date();
+      const diffAniversario = aniversario - agora;
+      const diffFesta = festa - agora;
+      document.getElementById("contadorAniversario").textContent =
+        "Aniversário em: " + Math.ceil(diffAniversario / (1000 * 60 * 60 * 24)) + " dias 🎂";
+      document.getElementById("contadorFesta").textContent =
+        "Festa em: " + Math.ceil(diffFesta / (1000 * 60 * 60 * 24)) + " dias 🎉";
+    }
+    setInterval(atualizarContador, 1000);
+    atualizarContador();
+
+    // Confirmar presença
+    function confirmarPresenca() {
+      const musica = document.getElementById("musicaPresenca");
+      musica.currentTime = 0;
+      musica.play();
+      setTimeout(() => {
+        window.location.href = "https://wa.me/5514991941773?text=Confirmando%20presença%20no%20Bday";
+      }, 2000);
+    }
+
+    // Modo bêbado
+    let modoAtivo = false;
+    function modoBebado() {
+      const body = document.body;
+      const somBebado = document.getElementById("somBebado");
+      modoAtivo = !modoAtivo;
+      if (modoAtivo) {
+        body.classList.add("bebado");
+        somBebado.currentTime = 0;
+        somBebado.loop = true;
+        somBebado.play();
+      } else {
+        body.classList.remove("bebado");
+        somBebado.pause();
+      }
+    }
+
+    // Álbum de fotos
+    const video = document.getElementById('camera');
+    navigator.mediaDevices.getUserMedia({ video: true })
+      .then(stream => video.srcObject = stream)
+      .catch(err => alert("Erro ao acessar a câmera: " + err));
+
+    function tirarFoto() {
+      const canvas = document.getElementById('foto');
+      const contexto = canvas.getContext('2d');
+      contexto.drawImage(video, 0, 0, canvas.width, canvas.height);
+      const imagemData = canvas.toDataURL("image/png");
+
+      const galeria = document.getElementById('galeria');
+      const div = document.createElement('div');
+
+      const img = document.createElement('img');
+      img.src = imagemData;
+      img.width = 120;
+      img.height = 90;
+
+      const btnDownload = document.createElement('a');
+      btnDownload.href = imagemData;
+      btnDownload.download = 'foto-festa.png';
+      btnDownload.textContent = "💾";
+
+      div.appendChild(img);
+      div.appendChild(btnDownload);
+      galeria.appendChild(div);
+    }
+  </script>
+</body>
+</html>

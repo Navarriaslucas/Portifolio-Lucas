@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Painel Climedik</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{
+  background:linear-gradient(135deg,#e6f1ff,#ffffff);
+  font-family:'Segoe UI',sans-serif;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-start;
+  min-height:100vh;
+  color:#003366;
+  overflow:hidden;
+  transition: background 0.3s;
+}
+header{
+  width:100%;
+  text-align:center;
+  padding:20px 0;
+  background:#0070c0;
+  color:#fff;
+  font-size:36px;
+  font-weight:bold;
+  box-shadow:0 4px 8px rgba(0,0,0,0.2);
+}
+#chamada{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  width:100%;
+  padding:20px;
+}
+#nome{
+  font-size:80px;
+  font-weight:bold;
+  margin:10px 0;
+  color:#003366;
+  text-shadow: 1px 1px 2px #aaa;
+}
+#sala{
+  font-size:60px;
+  margin:5px 0;
+  color:#0070c0;
+  text-shadow: 1px 1px 2px #aaa;
+}
+#controls{
+  margin:20px 0;
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:10px;
+}
+input,select,button{
+  font-size:20px;
+  padding:12px 16px;
+  border-radius:10px;
+  border:1px solid #0070c0;
+  outline:none;
+  transition:all 0.2s ease;
+}
+input:focus,select:focus{
+  border-color:#0059a0;
+  box-shadow:0 0 5px rgba(0,112,192,0.5);
+}
+button{
+  background:#0070c0;
+  color:#fff;
+  cursor:pointer;
+  font-weight:bold;
+}
+button:hover{background:#0059a0;}
+#historico{
+  width:100%;
+  max-width:900px;
+  text-align:center;
+  padding:15px 10px;
+  border-top:3px solid #00336633;
+  background:#f5f8ff;
+  border-radius:10px 10px 0 0;
+  box-shadow:0 2px 5px rgba(0,0,0,0.1);
+  margin-bottom:10px;
+}
+#historico h3{margin:10px 0;color:#003366aa;}
+#listaHistorico{
+  list-style:none;
+  padding:0;
+  font-size:18px;
+  color:#003366aa;
+}
+audio{display:none;}
+</style>
+</head>
+<body>
+
+<header>Painel de Chamadas - Climedik</header>
+
+<div id="chamada">
+  <h1 id="nome">Aguardando chamada...</h1>
+  <h2 id="sala"></h2>
+
+  <div id="controls">
+    <select id="tipoPessoa">
+      <option value="paciente">Paciente</option>
+      <option value="colaborador">Colaborador</option>
+      <option value="medico">Médico</option>
+      <option value="emergencia">Emergência</option>
+    </select>
+
+    <input type="text" id="nomeInput" placeholder="Nome">
+
+    <select id="salaSelect">
+      <option value="Consultório 1">Consultório 1</option>
+      <option value="Consultório 2">Consultório 2</option>
+      <option value="Sala de coleta">Sala de coleta</option>
+      <option value="Sala do RH">Sala do RH</option>
+      <option value="Sala de audiometria">Sala de audiometria</option>
+      <option value="Sala da gerência">Sala da gerência</option>
+      <option value="Recepção">Recepção</option>
+    </select>
+
+    <button id="chamarBtn">Chamar</button>
+    <button id="ativarAudioBtn">Ativar áudio</button>
+  </div>
+</div>
+
+<div id="historico">
+  <h3>Últimas chamadas</h3>
+  <ul id="listaHistorico"></ul>
+</div>
+
+<audio id="bip" preload="auto" src="https://actions.google.com/sounds/v1/alarms/beep_short.ogg"></audio>
+<audio id="alarmeEmergencia" preload="auto" src="https://actions.google.com/sounds/v1/emergency/air_raid_siren.ogg"></audio>
+
+<script>
+let historico = [];
+
+const bipEl = document.getElementById('bip');
+const alarmeEl = document.getElementById('alarmeEmergencia');
+const chamarBtn = document.getElementById('chamarBtn');
+const ativarAudioBtn = document.getElementById('ativarAudioBtn');
+
+chamarBtn.addEventListener('click', enviarChamada);
+ativarAudioBtn.addEventListener('click', ativarAudio);
+
+function ativarAudio(){
+  // desbloqueia reprodução de áudio e voz
+  bipEl.play().then(()=>bipEl.pause()).catch(()=>{});
+  alarmeEl.play().then(()=>alarmeEl.pause()).catch(()=>{});
+  const ctx = new (window.AudioContext||window.webkitAudioContext)();
+  const o = ctx.createOscillator();
+  const g = ctx.createGain();
+  g.gain.value = 0;
+  o.connect(g); g.connect(ctx.destination);
+  o.start(); setTimeout(()=>{o.stop();ctx.close();},50);
+  ativarAudioBtn.disabled = true;
+  ativarAudioBtn.textContent = "Áudio ativado";
+}
+
+function enviarChamada() {
+  const tipo = document.getElementById('tipoPessoa').value;
+  const nome = document.getElementById('nomeInput').value.trim();
+  const sala = document.getElementById('salaSelect').value;
+  if(nome === "" && tipo !== "emergencia") return alert("Digite o nome");
+  chamarPessoa(tipo, nome, sala);
+}
+
+function piscarVermelho(times){
+  let count=0;
+  const interval=setInterval(()=>{
+    document.body.style.background = count%2===0?'#ff0000':'linear-gradient(135deg,#e6f1ff,#ffffff)';
+    count++;
+    if(count>=times*2){
+      clearInterval(interval);
+      document.body.style.background='linear-gradient(135deg,#e6f1ff,#ffffff)';
+    }
+  },500);
+}
+
+function chamarPessoa(tipo,nome,sala){
+  document.getElementById('nome').textContent = tipo==="emergencia"?"EMERGÊNCIA!":(nome||"");
+  document.getElementById('sala').textContent = tipo==="emergencia"?"Todos atendam imediatamente!":`Dirija-se à ${sala}`;
+
+  if(tipo!=="emergencia"){
+    bipEl.currentTime=0; bipEl.play().catch(()=>{});
+    const tipoFalado = tipo==="medico"?"Doutor":(tipo==="colaborador"?"Colaborador":"Paciente");
+    const msg=new SpeechSynthesisUtterance(`${tipoFalado} ${nome}, favor dirigir-se à ${sala}`);
+    msg.lang='pt-BR'; msg.rate=0.95; msg.pitch=1.0;
+    const voz = selecionarVozPTBR(); if(voz) msg.voice = voz;
+    window.speechSynthesis.speak(msg);
+  } else {
+    piscarVermelho(6);
+    let repeticoes=0;
+    function tocarEmergencia(){
+      alarmeEl.currentTime=0;
+      alarmeEl.play().catch(()=>{});
+      const msg=new SpeechSynthesisUtterance("Chamada de emergência! Atenção!");
+      msg.lang='pt-BR'; msg.rate=1.0; msg.pitch=1.2;
+      const voz = selecionarVozPTBR(); if(voz) msg.voice = voz;
+      window.speechSynthesis.speak(msg);
+      repeticoes++;
+      if(repeticoes<3) setTimeout(tocarEmergencia,3000);
+    }
+    tocarEmergencia();
+  }
+
+  const hora=new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+  historico.unshift({tipo,nome,sala,hora});
+  if(historico.length>5) historico.pop();
+  atualizarHistorico();
+  document.getElementById('nomeInput').value="";
+}
+
+function selecionarVozPTBR(){
+  const voces = window.speechSynthesis.getVoices();
+  for(const v of voces){
+    if(v.lang && v.lang.toLowerCase().startsWith('pt')) return v;
+  }
+  return voces[0] || null;
+}
+
+function atualizarHistorico(){
+  const lista=document.getElementById('listaHistorico');
+  lista.innerHTML="";
+  historico.forEach(h=>{
+    const li=document.createElement('li');
+    li.textContent=`${h.hora} - ${h.tipo.charAt(0).toUpperCase()+h.tipo.slice(1)} ${h.nome||""} (${h.sala||""})`;
+    lista.appendChild(li);
+  });
+}
+</script>
+</body>
+</html>

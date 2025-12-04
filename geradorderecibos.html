@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Recibo Automático - CLIMEDIK</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: linear-gradient(180deg, #eaf5f8 0%, #ffffff 100%);
+      color: #222;
+      margin: 0;
+      padding: 20px;
+    }
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      background: #fff;
+      padding: 25px 30px;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+      animation: fadeIn 0.6s ease;
+    }
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(10px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+    header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    header img {
+      width: 160px;
+      margin-bottom: 6px;
+    }
+    header h1 {
+      font-size: 22px;
+      color: #0e6ea8;
+      margin: 4px 0 0 0;
+    }
+    label {
+      display: block;
+      margin-top: 10px;
+      font-weight: 600;
+      font-size: 13px;
+      color: #0e6ea8;
+    }
+    input[type="text"], input[type="date"], textarea, select {
+      width: 100%;
+      padding: 9px;
+      margin-top: 6px;
+      border: 1px solid #cdd8df;
+      border-radius: 6px;
+      box-sizing: border-box;
+      transition: border 0.2s;
+    }
+    input:focus, textarea:focus, select:focus {
+      border-color: #0e6ea8;
+      outline: none;
+    }
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .col {
+      flex: 1;
+      min-width: 200px;
+    }
+    .buttons {
+      margin-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+    button {
+      padding: 10px 16px;
+      border: 0;
+      border-radius: 8px;
+      cursor: pointer;
+      background: #0e6ea8;
+      color: white;
+      font-weight: 600;
+      transition: background 0.3s, transform 0.1s;
+    }
+    button:hover {
+      background: #0b5d8a;
+      transform: translateY(-1px);
+    }
+    button.secondary {
+      background: #6b7280;
+    }
+    .recibo {
+      margin-top: 24px;
+      padding: 20px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      background: #fff;
+      font-size: 15px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+    }
+    .recibo .cab {
+      text-align: left;
+      margin-bottom: 12px;
+    }
+    .recibo .titulo {
+      text-align: center;
+      font-weight: 700;
+      margin-bottom: 12px;
+      font-size: 18px;
+      color: #0e6ea8;
+    }
+    .linha {
+      margin: 6px 0;
+    }
+    .assinatura {
+      margin-top: 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+    }
+    .assinatura .box {
+      width: 45%;
+      text-align: center;
+    }
+    .carimbo {
+      width: 130px;
+      height: 55px;
+      border: 1px dashed #999;
+      display: inline-block;
+    }
+    [contenteditable="true"] {
+      padding: 4px;
+      border-radius: 4px;
+      outline: none;
+      min-height: 22px;
+    }
+    .editable {
+      border-bottom: 1px dashed rgba(0, 0, 0, 0.12);
+      cursor: text;
+    }
+    .valor-edit {
+      font-weight: 700;
+    }
+    @media print {
+      body { background: white; }
+      .container > *:not(.recibo) { display: none; }
+      .recibo { border: none; box-shadow: none; }
+      header img { display: block; margin: 0 auto 10px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <img src="lOGOCLIMEDIK.png" alt="Logo Climedik" />
+      <h1>Recibo Automático - CLIMEDIK</h1>
+    </header>
+
+    <div id="form-area">
+      <div class="row">
+        <div class="col">
+          <label>Clínica</label>
+          <input id="clinica" type="text" value="CLIMEDIK" />
+        </div>
+        <div class="col">
+          <label>CNPJ</label>
+          <input id="cnpj" type="text" value="43.852.832/0001-49" />
+        </div>
+      </div>
+
+      <label>Nome do Pagador</label>
+      <input id="pagador" type="text" value="POLIANA CAVALCANTE" />
+
+      <div class="row">
+        <div class="col">
+          <label>Valor (use ponto ou vírgula para decimal)</label>
+          <input id="valor" type="text" value="1220.00" />
+        </div>
+        <div class="col">
+          <label>Data do pagamento</label>
+          <input id="dataPagamento" type="date" value="2025-10-20" />
+        </div>
+      </div>
+
+      <label>Referente a (procedimentos)</label>
+      <textarea id="referente" rows="2">06 CONSULTAS / 02 ESCLERO SIMPLES / 4 US/ AJUDA DE CUSTO</textarea>
+
+      <div class="row">
+        <div class="col">
+          <label>Forma de pagamento</label>
+          <select id="forma">
+            <option>DINHEIRO</option>
+            <option>PIX</option>
+            <option>BOLETO</option>
+            <option>CARTÃO</option>
+          </select>
+        </div>
+        <div class="col">
+          <label>Nome do(a) médico(a)</label>
+          <input id="medico" type="text" value="DR. FRANCISCO – VASCULAR" />
+        </div>
+      </div>
+
+      <div class="buttons">
+        <button id="btnGerar">Gerar / Atualizar Recibo</button>
+        <button id="btnImprimir" class="secondary">Imprimir / Salvar como PDF</button>
+        <button id="btnPreencher" class="secondary">Preencher com Poliana</button>
+        <button id="btnLimpar" class="secondary">Limpar</button>
+      </div>
+    </div>
+
+    <div id="recibo" class="recibo" aria-live="polite"></div>
+  </div>
+
+  <script>
+    function formatBRL(value) {
+      let texto = String(value).trim();
+      if (texto === '') return '';
+      texto = texto.replace(/\./g,'').replace(',', '.');
+      const n = Number(texto);
+      if (isNaN(n)) return value;
+      return n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    function normalizeNumberString(value) {
+      let s = String(value).trim();
+      s = s.replace(/\./g,'').replace(',', '.');
+      return s === '' ? '0' : s;
+    }
+
+    function gerarRecibo() {
+      const clinica = document.getElementById('clinica').value || 'CLINICA';
+      const cnpj = document.getElementById('cnpj').value || '';
+      const pagador = document.getElementById('pagador').value || '';
+      const valorRaw = document.getElementById('valor').value || '0';
+      const dataPagamento = document.getElementById('dataPagamento').value;
+      const referente = document.getElementById('referente').value || '';
+      const forma = document.getElementById('forma').value || '';
+      const medico = document.getElementById('medico').value || '';
+
+      const valorFormatado = formatBRL(valorRaw);
+      let dataExib = '';
+      if (dataPagamento) {
+        const d = new Date(dataPagamento + 'T00:00:00');
+        dataExib = `${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}/${d.getFullYear()}`;
+      } else {
+        const hoje = new Date();
+        dataExib = `${String(hoje.getDate()).padStart(2,'0')}/${String(hoje.getMonth()+1).padStart(2,'0')}/${hoje.getFullYear()}`;
+      }
+
+      document.getElementById('recibo').innerHTML = `
+        <div class="cab" style="text-align:center">
+          <img src="CLIMEDIK.png" alt="Logo Climedik" style="width:140px;margin-bottom:8px">
+          <div><strong>${clinica}</strong></div>
+          <div><strong>CNPJ:</strong> ${cnpj}</div>
+        </div>
+        <div class="titulo">RECIBO DE PAGAMENTO</div>
+        <div class="linha"><strong>Nome do Pagador:</strong> ${pagador}</div>
+        <div class="linha"><strong>A quantia de:</strong> <span contenteditable="true" class="editable valor-edit">${valorFormatado}</span></div>
+        <div class="linha"><strong>Referente a:</strong>
+          <div contenteditable="true" class="editable" style="white-space:pre-wrap;">${referente}</div>
+        </div>
+        <div class="linha"><strong>Data do pagamento:</strong> ${dataExib}</div>
+        <div class="linha"><strong>Forma de pagamento:</strong> ${forma}</div>
+        <div class="linha"><strong>Nome do(a) médico(a):</strong> ${medico}</div>
+        <div class="assinatura">
+          <div class="box">
+            <div style="height:32px;"></div>
+            <div>____________________________</div>
+            <div>Assinatura</div>
+          </div>
+          <div class="box">
+            <div class="carimbo"></div>
+            <div>Carimbo</div>
+          </div>
+        </div>
+        <div style="margin-top:14px; text-align:right; font-size:13px;">DATA: ${dataExib}</div>
+      `;
+    }
+
+    function preencherPadrao() {
+      document.getElementById('clinica').value = 'CLIMEDIK';
+      document.getElementById('cnpj').value = '43.852.832/0001-49';
+      document.getElementById('pagador').value = 'POLIANA';
+      document.getElementById('valor').value = '1220.00';
+      document.getElementById('dataPagamento').value = '2025-10-20';
+      document.getElementById('referente').value = '06 CONSULTAS / 02 ESCLERO SIMPLES / 4 US/ AJUDA DE CUSTO';
+      document.getElementById('forma').value = 'DINHEIRO';
+      document.getElementById('medico').value = 'DR. FRANCISCO – VASCULAR';
+      gerarRecibo();
+    }
+
+    document.getElementById('btnGerar').addEventListener('click', gerarRecibo);
+    document.getElementById('btnPreencher').addEventListener('click', preencherPadrao);
+    document.getElementById('btnLimpar').addEventListener('click', function(){
+      document.querySelectorAll('input, textarea').forEach(e => e.value = '');
+      document.getElementById('forma').value = 'DINHEIRO';
+      gerarRecibo();
+    });
+    document.getElementById('btnImprimir').addEventListener('click', () => { gerarRecibo(); setTimeout(()=>window.print(), 200); });
+
+    preencherPadrao();
+  </script>
+</body>
+</html>
